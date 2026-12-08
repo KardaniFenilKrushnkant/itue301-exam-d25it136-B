@@ -40,7 +40,7 @@ MediSlot/
 
 ## MongoDB Setup
 
-1. Ensure MongoDB Community Server is running locally on `mongodb://127.0.0.1:27017` (or set a valid `MONGO_URI` in `backend/.env`).
+1. Configure `MONGO_URI` in `backend/.env` using your MongoDB Atlas connection string (or local `mongodb://127.0.0.1:27017/medislot`).
 2. Collections are explicitly configured as `User`, `Doctor`, and `Appointment`.
 
 ## Environment Configuration
@@ -110,16 +110,16 @@ Measured from actual `npm run build` (`vite build`) outputs in `frontend/`:
 
 ## Cache Response-Time Measurements (`GET /api/v1/doctors`)
 
-Measured against the running backend (`node-cache` TTL = 60s, invalidated via `PATCH /api/v1/doctors/:id` before each MISS):
+Measured against the running backend connected to MongoDB Atlas (`node-cache` TTL = 60s, invalidated via `PATCH /api/v1/doctors/:id` before each MISS):
 
 | Request # | Cache MISS (ms) | Cache HIT (ms) |
 | --- | --- | --- |
-| 1 | 26.65 | 4.02 |
-| 2 | 11.68 | 1.77 |
-| 3 | 4.91 | 2.17 |
-| **Average** | **14.41** | **2.65** |
+| 1 | 32.48 | 2.83 |
+| 2 | 19.82 | 1.91 |
+| 3 | 25.90 | 2.86 |
+| **Average** | **26.07** | **2.53** |
 
-**Interpretation:** Serving `GET /api/v1/doctors` from in-memory `node-cache` reduced average response time from `14.41 ms` on cache misses (MongoDB query) to `2.65 ms` on cache hits (~5.4x faster), eliminating repeated database reads during the 60-second TTL window.
+**Interpretation:** Serving `GET /api/v1/doctors` from in-memory `node-cache` reduced average response time from `26.07 ms` on cache misses (MongoDB Atlas query) to `2.53 ms` on cache hits (~10.3x faster), eliminating repeated database round-trips during the 60-second TTL window.
 
 ## Scaling Analysis
 

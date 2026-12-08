@@ -1,12 +1,12 @@
 MediSlot Backend Console Evidence – Event-Driven Asynchronous Reminder
-(Captured from live server stdout during POST /api/v1/appointments)
+(Captured from live server stdout during POST /api/v1/appointments against MongoDB Atlas)
 
-[REQUEST] [2026-12-08T08:07:52.249Z] POST /api/v1/appointments -> 201 (35 ms)
-[REMINDER] start [2026-12-08T08:07:52.250Z] Sending SMS for MS272242511 (Dr. Meera Shah, 2026-12-20, 10:00)
-[REQUEST] [2026-12-08T08:07:52.263Z] POST /api/v1/appointments -> 409 (10 ms)
+[REQUEST] [2026-12-08T08:32:11.040Z] POST /api/v1/appointments -> 201 (70 ms)
+[REMINDER] start [2026-12-08T08:32:11.040Z] Sending SMS for MS731013298 (Dr. Meera Shah, 2026-12-20, 10:00)
+[REQUEST] [2026-12-08T08:32:11.102Z] POST /api/v1/appointments -> 409 (56 ms)
 ...
-[REMINDER] done [2026-12-08T08:07:54.260Z] SMS reminder sent for MS272242511
+[REMINDER] done [2026-12-08T08:32:13.052Z] SMS reminder sent for MS731013298
 
 Observation:
-The requestLogger recorded POST /api/v1/appointments -> 201 (35 ms) at 08:07:52.249Z,
-while [REMINDER] done completed 2 seconds later at 08:07:54.260Z via non-blocking processing.
+The requestLogger recorded POST /api/v1/appointments -> 201 (70 ms) at 08:32:11.040Z,
+while [REMINDER] done completed 2 seconds later at 08:32:13.052Z via non-blocking processing.
