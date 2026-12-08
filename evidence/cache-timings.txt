@@ -1,0 +1,15 @@
+Cache Response-Time Measurements (Actual Observed Output)
+Endpoint: GET http://localhost:5000/api/v1/doctors
+TTL: 60 seconds (node-cache)
+
+Cache MISS (after server start / cache invalidation via PATCH /api/v1/doctors/:id):
+- MISS 1: 26.65 ms (X-Cache: MISS)
+- MISS 2: 11.68 ms (X-Cache: MISS)
+- MISS 3: 4.91 ms (X-Cache: MISS)
+- Average MISS: 14.41 ms
+
+Cache HIT (subsequent requests within 60s TTL):
+- HIT 1: 4.02 ms (X-Cache: HIT)
+- HIT 2: 1.77 ms (X-Cache: HIT)
+- HIT 3: 2.17 ms (X-Cache: HIT)
+- Average HIT: 2.65 ms

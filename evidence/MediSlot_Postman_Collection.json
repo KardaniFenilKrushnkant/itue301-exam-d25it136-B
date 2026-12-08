@@ -1,0 +1,125 @@
+{
+  "info": {
+    "name": "MediSlot API v1",
+    "_postman_id": "medislot-api-v1-collection",
+    "description": "ITUE301 AWDF Practical Exam - Set B: MediSlot REST API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "patientToken", "value": "" },
+    { "key": "doctorToken", "value": "" },
+    { "key": "doctorId", "value": "" },
+    { "key": "appointmentId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Register Patient",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Riya Sharma\",\n  \"email\": \"riya@medislot.demo\",\n  \"password\": \"Riya@123\",\n  \"phone\": \"9898989898\",\n  \"role\": \"doctor\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Login Patient",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"patient@medislot.demo\",\n  \"password\": \"Patient@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2b. Login Doctor",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"doctor@medislot.demo\",\n  \"password\": \"Doctor@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Get Doctors (Cache MISS / HIT)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors"
+      }
+    },
+    {
+      "name": "4. Update Doctor Availability (Doctor)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{doctorToken}}" }
+        ],
+        "url": "{{baseUrl}}/doctors/{{doctorId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isAvailable\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Book Appointment (Patient)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{patientToken}}" }
+        ],
+        "url": "{{baseUrl}}/appointments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"doctorId\": \"{{doctorId}}\",\n  \"date\": \"2026-12-15\",\n  \"timeSlot\": \"10:00\",\n  \"visitType\": \"video\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6. Get My Appointments (Patient)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{patientToken}}" }
+        ],
+        "url": "{{baseUrl}}/appointments/my"
+      }
+    },
+    {
+      "name": "7. Cancel Appointment (Owner)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{patientToken}}" }
+        ],
+        "url": "{{baseUrl}}/appointments/{{appointmentId}}/cancel"
+      }
+    },
+    {
+      "name": "8. Update Appointment Status (Doctor)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{doctorToken}}" }
+        ],
+        "url": "{{baseUrl}}/appointments/{{appointmentId}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"checked-in\"\n}"
+        }
+      }
+    }
+  ]
+}

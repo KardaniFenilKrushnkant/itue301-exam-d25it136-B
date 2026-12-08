@@ -1,0 +1,19 @@
+Database Validation Error Evidence
+Endpoint: POST http://localhost:5000/api/v1/auth/register
+Request Body:
+{
+  "name": "Bad Phone",
+  "email": "badphone@medislot.demo",
+  "password": "Password123",
+  "phone": "12345"
+}
+
+Response Status: 400 Bad Request
+Response Body:
+{
+  "success": false,
+  "message": "Phone number must be exactly 10 digits"
+}
+
+Server Log:
+[REQUEST] [2026-12-08T08:07:51.217Z] POST /api/v1/auth/register -> 400 (186 ms)
